@@ -322,6 +322,42 @@ h1 {
   font-weight: 700;
   margin-top: 0.3em;
 }
+
+body.poster.land {
+  align-items: stretch;
+  padding: 28px 40px 40px;
+}
+body.poster.land .copy { flex: none; text-align: center; }
+body.poster.land h1 { max-width: none; }
+body.poster.land .lede { max-width: none; margin-top: 8px; }
+body.poster.land .device { width: 100%; margin-top: 18px; }
+.cam {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: #3a3f44;
+  box-shadow: inset 0 0 0 2px #1a1d20;
+  z-index: 2;
+}
+.split { display: flex; gap: 0.7em; align-items: stretch; }
+.split > * { flex: 1; min-width: 0; }
+.actions-row { display: flex; gap: 0.5em; margin-top: 0.7em; }
+.actions-row button {
+  flex: 1;
+  height: 2.45em;
+  border: 0;
+  border-radius: 0.75em;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.92em;
+  font-family: inherit;
+}
+.actions-row .sale { background: #0e7c66; }
+.actions-row .expense { background: #c2413b; }
 .legend { display: flex; gap: 1em; margin: 0.55em 0.1em 0.8em; font-size: 0.75em; font-weight: 700; }
 .legend b {
   display: inline-block;

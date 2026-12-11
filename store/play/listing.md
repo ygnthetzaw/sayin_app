@@ -87,3 +87,5 @@ Sayin (စာရင်း) သည် မြန်မာဆိုင်ငယ်�
 | Phone screenshot | phone-compact-1080x1920.png | 1080×1920 |
 | Phone screenshot | phone-standard-1080x2160.png | 1080×2160 |
 | Phone screenshot | phone-large-1440x2560.png | 1440×2560 |
+| 7-inch tablet screenshot | tablet-7-1920x1200.png | 1920×1200 |
+| 10-inch tablet screenshot | tablet-10-2560x1600.png | 2560×1600 |
