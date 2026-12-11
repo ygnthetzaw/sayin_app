@@ -408,4 +408,56 @@ class AppLocalizationsEn extends AppLocalizations {
   String customersCount(int count) {
     return '$count customers';
   }
+
+  @override
+  String get backupTitle => 'Backup';
+
+  @override
+  String get backupBody =>
+      'Save a copy of this phone\'s book — shop name, customers, sales, expenses, and credit. When the share sheet opens, store the file somewhere else, such as Drive or another phone.';
+
+  @override
+  String get createBackup => 'Create backup';
+
+  @override
+  String get restoreTitle => 'Restore';
+
+  @override
+  String get restoreBody =>
+      'Replace this phone\'s book with a backup file. Entries written after that backup are removed.';
+
+  @override
+  String get restoreBackup => 'Restore backup';
+
+  @override
+  String get restoreBackupTitle => 'Replace this phone\'s book?';
+
+  @override
+  String get restoreBackupBody =>
+      'Everything on this phone will be replaced by the backup. This cannot be undone.';
+
+  @override
+  String get restoreAction => 'Restore';
+
+  @override
+  String get backupFailed => 'Could not create the backup.';
+
+  @override
+  String get restoreFailed => 'Could not restore that file.';
+
+  @override
+  String get backupNotValid => 'That file is not a Sayin backup.';
+
+  @override
+  String get backupTooNew =>
+      'That backup was made by a newer Sayin. Update the app, then try again.';
+
+  @override
+  String get backupCorrupt => 'That backup file is damaged.';
+
+  @override
+  String get backupRestored => 'Book restored on this phone.';
+
+  @override
+  String get restoringBackup => 'Restoring your book…';
 }

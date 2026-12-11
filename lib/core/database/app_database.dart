@@ -12,6 +12,9 @@ part 'daos/customers_dao.dart';
 part 'daos/transactions_dao.dart';
 part 'daos/credit_dao.dart';
 
+/// Stored in `user_version`. Backups from a newer app are refused.
+const sayinSchemaVersion = 1;
+
 /// Offline ledger. Every mutable row carries [SyncStatus] so a later
 /// outbox can push `pending` rows without a second schema migration.
 @DriftDatabase(
@@ -23,7 +26,7 @@ class AppDatabase extends _$AppDatabase {
     : super(executor ?? driftDatabase(name: 'sayin'));
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => sayinSchemaVersion;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(

@@ -14,7 +14,11 @@ Future<void> main() async {
 
   runApp(
     ProviderScope(
-      overrides: [appDatabaseProvider.overrideWithValue(database)],
+      overrides: [
+        databaseControllerProvider.overrideWith(
+          () => DatabaseController.seed(database),
+        ),
+      ],
       child: const SayinApp(),
     ),
   );

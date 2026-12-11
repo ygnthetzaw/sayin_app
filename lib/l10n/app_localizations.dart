@@ -840,6 +840,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} customers'**
   String customersCount(int count);
+
+  /// No description provided for @backupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get backupTitle;
+
+  /// No description provided for @backupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a copy of this phone\'s book — shop name, customers, sales, expenses, and credit. When the share sheet opens, store the file somewhere else, such as Drive or another phone.'**
+  String get backupBody;
+
+  /// No description provided for @createBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Create backup'**
+  String get createBackup;
+
+  /// No description provided for @restoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restoreTitle;
+
+  /// No description provided for @restoreBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace this phone\'s book with a backup file. Entries written after that backup are removed.'**
+  String get restoreBody;
+
+  /// No description provided for @restoreBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore backup'**
+  String get restoreBackup;
+
+  /// No description provided for @restoreBackupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace this phone\'s book?'**
+  String get restoreBackupTitle;
+
+  /// No description provided for @restoreBackupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything on this phone will be replaced by the backup. This cannot be undone.'**
+  String get restoreBackupBody;
+
+  /// No description provided for @restoreAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restoreAction;
+
+  /// No description provided for @backupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not create the backup.'**
+  String get backupFailed;
+
+  /// No description provided for @restoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not restore that file.'**
+  String get restoreFailed;
+
+  /// No description provided for @backupNotValid.
+  ///
+  /// In en, this message translates to:
+  /// **'That file is not a Sayin backup.'**
+  String get backupNotValid;
+
+  /// No description provided for @backupTooNew.
+  ///
+  /// In en, this message translates to:
+  /// **'That backup was made by a newer Sayin. Update the app, then try again.'**
+  String get backupTooNew;
+
+  /// No description provided for @backupCorrupt.
+  ///
+  /// In en, this message translates to:
+  /// **'That backup file is damaged.'**
+  String get backupCorrupt;
+
+  /// No description provided for @backupRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Book restored on this phone.'**
+  String get backupRestored;
+
+  /// No description provided for @restoringBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Restoring your book…'**
+  String get restoringBackup;
 }
 
 class _AppLocalizationsDelegate

@@ -167,5 +167,21 @@
     "placeholders": {
       "count": {"type": "int"}
     }
-  }
+  },
+  "backupTitle": "Backup",
+  "backupBody": "Save a copy of this phone's book — shop name, customers, sales, expenses, and credit. When the share sheet opens, store the file somewhere else, such as Drive or another phone.",
+  "createBackup": "Create backup",
+  "restoreTitle": "Restore",
+  "restoreBody": "Replace this phone's book with a backup file. Entries written after that backup are removed.",
+  "restoreBackup": "Restore backup",
+  "restoreBackupTitle": "Replace this phone's book?",
+  "restoreBackupBody": "Everything on this phone will be replaced by the backup. This cannot be undone.",
+  "restoreAction": "Restore",
+  "backupFailed": "Could not create the backup.",
+  "restoreFailed": "Could not restore that file.",
+  "backupNotValid": "That file is not a Sayin backup.",
+  "backupTooNew": "That backup was made by a newer Sayin. Update the app, then try again.",
+  "backupCorrupt": "That backup file is damaged.",
+  "backupRestored": "Book restored on this phone.",
+  "restoringBackup": "Restoring your book…"
 }

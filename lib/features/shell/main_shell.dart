@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sayin/features/backup/backup_screen.dart';
 import 'package:sayin/features/customers/customers_screen.dart';
 import 'package:sayin/features/dashboard/dashboard_screen.dart';
 import 'package:sayin/features/ledger/providers.dart';
@@ -50,9 +51,11 @@ class _MainShellState extends ConsumerState<MainShell>
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(shopName),
+            Text(shopName, maxLines: 1, overflow: TextOverflow.ellipsis),
             Text(
               l10n.offlineReady,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
@@ -60,6 +63,15 @@ class _MainShellState extends ConsumerState<MainShell>
           ],
         ),
         actions: [
+          IconButton(
+            tooltip: l10n.backupTitle,
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const BackupScreen()),
+              );
+            },
+            icon: const Icon(Icons.settings_backup_restore),
+          ),
           IconButton(
             tooltip: l10n.editShopName,
             onPressed: () => showShopNameDialog(context, ref),
@@ -73,11 +85,7 @@ class _MainShellState extends ConsumerState<MainShell>
       ),
       body: IndexedStack(
         index: tab,
-        children: const [
-          DashboardScreen(),
-          CustomersScreen(),
-          ReportsScreen(),
-        ],
+        children: const [DashboardScreen(), CustomersScreen(), ReportsScreen()],
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: tab,
@@ -112,7 +120,9 @@ class _MainShellState extends ConsumerState<MainShell>
                       style: FilledButton.styleFrom(
                         minimumSize: const Size(0, 52),
                         backgroundColor: Theme.of(context).colorScheme.primary,
-                        foregroundColor: Theme.of(context).colorScheme.onPrimary,
+                        foregroundColor: Theme.of(
+                          context,
+                        ).colorScheme.onPrimary,
                       ),
                       onPressed: () => showAddTransactionSheet(
                         context,

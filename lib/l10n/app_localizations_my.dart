@@ -408,4 +408,56 @@ class AppLocalizationsMy extends AppLocalizations {
   String customersCount(int count) {
     return 'ဖောက်သည် $count ဦး';
   }
+
+  @override
+  String get backupTitle => 'အရန်သိမ်း';
+
+  @override
+  String get backupBody =>
+      'ဤဖုန်းထဲရှိ စာရင်း — ဆိုင်အမည်၊ ဖောက်သည်၊ အရောင်း၊ အသုံးစရိတ်နှင့် အကြွေး — ကို ဖိုင်တစ်ခုအဖြစ် သိမ်းပါ။ မျှဝေစာမျက်နှာပွင့်လာလျှင် Drive သို့မဟုတ် အခြားဖုန်းတွင် သိမ်းထားပါ။';
+
+  @override
+  String get createBackup => 'အရန်ဖိုင်လုပ်မည်';
+
+  @override
+  String get restoreTitle => 'ပြန်ထားမည်';
+
+  @override
+  String get restoreBody =>
+      'အရန်ဖိုင်ဖြင့် ဤဖုန်းစာရင်းကို အစားထိုးပါသည်။ အရန်သိမ်းပြီးနောက် ရေးထားသော မှတ်တမ်းများ ပျောက်ပါမည်။';
+
+  @override
+  String get restoreBackup => 'အရန်ဖိုင်မှ ပြန်ထားမည်';
+
+  @override
+  String get restoreBackupTitle => 'ဤဖုန်းစာရင်းကို အစားထိုးမလား';
+
+  @override
+  String get restoreBackupBody =>
+      'ဖုန်းထဲရှိ စာရင်းအားလုံးကို အရန်ဖိုင်ဖြင့် အစားထိုးပါမည်။ ဤလုပ်ဆောင်ချက်ကို ပြန်ပြင်၍မရပါ။';
+
+  @override
+  String get restoreAction => 'ပြန်ထားမည်';
+
+  @override
+  String get backupFailed => 'အရန်ဖိုင် လုပ်၍မရပါ။';
+
+  @override
+  String get restoreFailed => 'ထိုဖိုင်ကို ပြန်ထား၍မရပါ။';
+
+  @override
+  String get backupNotValid => 'ထိုဖိုင်သည် စာရင်းအရန်ဖိုင် မဟုတ်ပါ။';
+
+  @override
+  String get backupTooNew =>
+      'ထိုအရန်ဖိုင်ကို စာရင်းအက်ပ် ဗားရှင်းအသစ်ဖြင့် လုပ်ထားသည်။ အက်ပ်ကို အပ်ဒိတ်လုပ်ပြီးမှ ပြန်စမ်းပါ။';
+
+  @override
+  String get backupCorrupt => 'ထိုအရန်ဖိုင် ပျက်စီးနေပါသည်။';
+
+  @override
+  String get backupRestored => 'စာရင်းကို ဖုန်းထဲတွင် ပြန်ထားပြီးပါပြီ။';
+
+  @override
+  String get restoringBackup => 'စာရင်းကို ပြန်ထားနေပါသည်…';
 }

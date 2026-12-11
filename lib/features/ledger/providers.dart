@@ -6,10 +6,53 @@ import 'package:sayin/core/models/ledger_models.dart';
 import 'package:sayin/features/ledger/ledger_repository.dart';
 import 'package:sayin/features/reports/report_math.dart';
 
+DatabaseController _databaseControllerMustBeSeeded() {
+  throw StateError('DatabaseController must be overridden at startup.');
+}
+
+/// Holds the open ledger so a restore can close it and open the replacement.
+final databaseControllerProvider =
+    NotifierProvider<DatabaseController, AppDatabase>(
+      _databaseControllerMustBeSeeded,
+    );
+
+class DatabaseController extends Notifier<AppDatabase> {
+  DatabaseController.seed(this._initial);
+
+  final AppDatabase _initial;
+  var _closed = false;
+
+  @override
+  AppDatabase build() {
+    ref.onDispose(() {
+      if (_closed) return;
+      _closed = true;
+      state.close();
+    });
+    return _initial;
+  }
+
+  /// Closes the current file so it can be replaced on disk.
+  Future<void> closeForRestore() async {
+    if (_closed) return;
+    await state.close();
+    _closed = true;
+  }
+
+  /// Publishes [next]. A database already closed by [closeForRestore] is left alone.
+  void adopt(AppDatabase next) {
+    final previous = state;
+    final alreadyClosed = _closed;
+    state = next;
+    _closed = false;
+    if (!alreadyClosed && !identical(previous, next)) {
+      previous.close();
+    }
+  }
+}
+
 final appDatabaseProvider = Provider<AppDatabase>((ref) {
-  final database = AppDatabase();
-  ref.onDispose(database.close);
-  return database;
+  return ref.watch(databaseControllerProvider);
 });
 
 final ledgerRepositoryProvider = Provider<LedgerRepository>((ref) {
@@ -72,9 +115,10 @@ class CustomerSortController extends Notifier<CustomerSort> {
   void set(CustomerSort sort) => state = sort;
 }
 
-final outstandingOnlyProvider = NotifierProvider<OutstandingOnlyController, bool>(
-  OutstandingOnlyController.new,
-);
+final outstandingOnlyProvider =
+    NotifierProvider<OutstandingOnlyController, bool>(
+      OutstandingOnlyController.new,
+    );
 
 class OutstandingOnlyController extends Notifier<bool> {
   @override
@@ -83,9 +127,10 @@ class OutstandingOnlyController extends Notifier<bool> {
   void set(bool value) => state = value;
 }
 
-final customerSearchProvider = NotifierProvider<CustomerSearchController, String>(
-  CustomerSearchController.new,
-);
+final customerSearchProvider =
+    NotifierProvider<CustomerSearchController, String>(
+      CustomerSearchController.new,
+    );
 
 class CustomerSearchController extends Notifier<String> {
   @override
