@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sayin — offline cash book for your shop</title>
+  <meta name="description" content="Sayin is the offline cash book for a Myanmar shop. Write sales, expenses, and credit on the phone. The book stays on that phone.">
+  <link rel="canonical" href="https://sayin.innosoftmm.com/">
+  <link rel="icon" href="icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="privacy-policy" href="https://sayin.innosoftmm.com/privacy.html">
+  <meta name="theme-color" content="#0E7C66">
+  <meta property="og:title" content="Sayin — offline cash book for your shop">
+  <meta property="og:description" content="Sales, expenses, and credit for a Myanmar shop. The book stays on the phone.">
+  <meta property="og:image" content="https://sayin.innosoftmm.com/og.png">
+  <meta property="og:url" content="https://sayin.innosoftmm.com/">
+  <meta property="og:type" content="website">
+  <style>
+    @font-face {
+      font-family: Pyidaungsu;
+      src: url("fonts/Pyidaungsu-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: Pyidaungsu;
+      src: url("fonts/Pyidaungsu-Bold.ttf") format("truetype");
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: light;
+      --ink: #1a2421;
+      --muted: #3d524c;
+      --line: #d5e2dc;
+      --paper: #f3f6f4;
+      --card: #ffffff;
+      --green: #0e7c66;
+      --green-dark: #0a5c4c;
+      --green-deep: #08483c;
+      --gold: #ffe7a3;
+      --expense: #c2413b;
+      --credit: #b86e00;
+      --soft: #5c6f69;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Segoe UI", Pyidaungsu, "Myanmar Text", "Noto Sans Myanmar", Padauk, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+    }
+
+    img { max-width: 100%; }
+
+    a { color: var(--green-dark); }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid #8fd0c2;
+      outline-offset: 2px;
+    }
+
+    .skip {
+      position: absolute;
+      left: 0.75rem;
+      top: 0.5rem;
+      transform: translateY(-160%);
+      background: #fff;
+      color: var(--green-dark);
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      z-index: 20;
+    }
+    .skip:focus { transform: none; }
+
+    .wrap {
+      width: min(1080px, calc(100% - 2rem));
+      margin-inline: auto;
+    }
+
+    .top {
+      background:
+        radial-gradient(720px 380px at 88% -20%, rgba(255, 255, 255, 0.16), transparent 58%),
+        linear-gradient(180deg, #14967c 0%, #0e7c66 46%, #0a5c4c 100%);
+      color: #fff;
+    }
+    .top a:focus-visible, .top button:focus-visible { outline-color: #fff; }
+
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      padding: 1rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: -0.03em;
+    }
+    .brand img {
+      display: block;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+    }
+
+    .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+    .lang { display: flex; gap: 0.4rem; }
+
+    .lang button, .policy {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      background: transparent;
+      color: #fff;
+      border-radius: 999px;
+      padding: 0.42rem 0.85rem;
+      font: inherit;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .policy { font-weight: 700; }
+    .lang button[aria-pressed="true"] {
+      background: #fff;
+      border-color: #fff;
+      color: var(--green-dark);
+    }
+    .policy:hover, .lang button:hover { background: rgba(255, 255, 255, 0.12); }
+    .lang button[aria-pressed="true"]:hover { background: #fff; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+      gap: 2rem 3rem;
+      align-items: center;
+      padding: 0.75rem 0 3.25rem;
+    }
+
+    .eyebrow {
+      margin: 0 0 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.82;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3rem, 6vw, 4.6rem);
+      line-height: 0.95;
+      letter-spacing: -0.045em;
+      font-weight: 700;
+    }
+
+    .mm-name {
+      margin: 0.35rem 0 0;
+      color: var(--gold);
+      font-size: clamp(1.7rem, 3vw, 2.15rem);
+      font-weight: 700;
+      line-height: 1.7;
+    }
+
+    .tag {
+      margin: 1rem 0 0;
+      font-size: clamp(1.25rem, 2vw, 1.5rem);
+      line-height: 1.45;
+      max-width: 22ch;
+    }
+
+    .lede {
+      margin: 0.75rem 0 0;
+      max-width: 42ch;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .points, .copy ul {
+      margin: 1rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .points li, .copy li {
+      position: relative;
+      padding-left: 1rem;
+      margin-top: 0.45rem;
+    }
+    .points li::before, .copy li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.7em;
+      width: 0.45rem;
+      height: 2px;
+      background: var(--green);
+    }
+    .top .points li::before { background: var(--gold); }
+
+    #hero-my .tag { max-width: 28rem; line-height: 1.75; }
+    #hero-my .lede, #hero-my .points, #page-my { line-height: 1.75; }
+    #page-my h2 { line-height: 1.7; letter-spacing: 0; }
+
+    .visual { margin: 0; }
+    figcaption {
+      margin: 0.6rem 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .top figcaption {
+      color: rgba(255, 255, 255, 0.78);
+      text-align: center;
+    }
+
+    .phone {
+      width: min(300px, 100%);
+      margin-inline: auto;
+      background: #121416;
+      border-radius: 36px;
+      padding: 10px;
+      box-shadow:
+        0 28px 50px rgba(0, 0, 0, 0.32),
+        inset 0 0 0 1.5px rgba(255, 255, 255, 0.16);
+    }
+    .screen {
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 28px;
+      overflow: hidden;
+      padding: 14px 12px 0;
+      font-size: 11px;
+      line-height: 1.4;
+    }
+    .shop-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .shop-row strong { display: block; font-size: 14px; line-height: 1.3; }
+    .shop-row em { font-style: normal; color: var(--soft); font-size: 10px; }
+    .pill {
+      background: var(--green);
+      color: #fff;
+      border-radius: 999px;
+      padding: 3px 7px;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .sales {
+      background: var(--green);
+      color: #fff;
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .sales p, .metric p, .owe p { margin: 0; }
+    .sales .lbl { font-size: 12px; }
+    .sales .amt { margin-top: 2px; font-size: 22px; font-weight: 700; letter-spacing: -0.03em; }
+    .amt small { font-size: 0.58em; font-weight: 700; letter-spacing: 0; }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .metric, .pay, .owe {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+    .metric { padding: 10px; }
+    .metric .lbl, .owe .lbl { color: var(--soft); font-size: 10px; }
+    .metric .amt { margin-top: 2px; font-size: 13px; font-weight: 700; }
+    .metric.expense .amt { color: var(--expense); }
+    .metric.cash .amt { color: var(--green); }
+    .note { margin: 8px 2px; color: var(--soft); font-size: 10px; line-height: 1.45; }
+    .pay { padding: 8px 10px; }
+    .pay h3 { margin: 2px 0 4px; font-size: 12px; }
+    .line {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 3px 0;
+    }
+    .line b { font-weight: 400; }
+    .line.total {
+      border-top: 1px solid var(--line);
+      margin-top: 4px;
+      padding-top: 6px;
+      font-weight: 700;
+    }
+    .line.total b { font-weight: 700; }
+    .owe {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      padding: 10px;
+    }
+    .owe .amt { color: var(--credit); font-size: 15px; font-weight: 700; }
+    .owe .chev { color: var(--soft); font-size: 16px; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .actions span {
+      text-align: center;
+      color: #fff;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 9px 4px;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+    .sale { background: var(--green); }
+    .expense { background: var(--expense); }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin: 12px -12px 0;
+      background: #fff;
+      border-top: 1px solid var(--line);
+      padding: 8px 4px 10px;
+      text-align: center;
+      color: var(--soft);
+      font-size: 10px;
+      line-height: 1.35;
+    }
+    .tabs .on { color: var(--green); font-weight: 700; }
+
+    main { padding: 3.25rem 0 1rem; }
+
+    h2 {
+      margin: 0 0 0.65rem;
+      font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+      line-height: 1.25;
+      letter-spacing: -0.03em;
+    }
+
+    .band {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(260px, 0.95fr);
+      gap: 2rem 3rem;
+      align-items: center;
+    }
+    .band + .band, .block { margin-top: 3.5rem; }
+    .band.flip { grid-template-columns: minmax(260px, 0.95fr) minmax(0, 1.05fr); }
+    .band.flip .visual { order: -1; }
+
+    .panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+    }
+    .search {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 12px;
+      color: var(--soft);
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .filters span {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 12px;
+    }
+    .filters .on {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+    .count { margin: 8px 0; text-align: right; color: var(--soft); font-size: 12px; }
+    .people { list-style: none; margin: 0; padding: 0; }
+    .people li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin-top: 6px;
+    }
+    .people strong { display: block; font-size: 14px; }
+    .people span { color: var(--soft); font-size: 12px; }
+    .people b { color: var(--credit); white-space: nowrap; }
+
+    .periods {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: #e4eeea;
+      border-radius: 999px;
+      padding: 4px;
+    }
+    .periods span { text-align: center; padding: 6px 4px; border-radius: 999px; color: var(--muted); font-size: 13px; }
+    .periods .on { background: #fff; color: var(--ink); font-weight: 700; }
+    .range { margin: 10px 0 0; color: var(--soft); font-size: 13px; }
+    .totals {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+    .totals p { margin: 0; color: var(--soft); font-size: 12px; }
+    .totals b { display: block; margin-top: 2px; font-size: 15px; letter-spacing: -0.02em; }
+    .up { color: var(--green); }
+    .down { color: var(--expense); }
+    .chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      height: 112px;
+      padding-top: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    .col {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 2px;
+    }
+    .col .s, .col .e { display: block; width: 8px; border-radius: 2px 2px 0 0; }
+    .col .s { background: var(--green); }
+    .col .e { background: var(--expense); }
+    .legend { display: flex; gap: 1rem; margin-top: 8px; color: var(--muted); font-size: 13px; }
+    .legend i {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      margin-right: 4px;
+      background: var(--green);
+    }
+    .legend .exp { background: var(--expense); }
+
+    .intro { margin: 0 0 1rem; max-width: 46rem; color: var(--muted); }
+
+    .made {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      counter-reset: item;
+    }
+    .made li {
+      background: #fff;
+      margin: 0;
+      padding: 1.15rem 1rem 1.25rem;
+      counter-increment: item;
+    }
+    .made li::before {
+      content: counter(item, decimal-leading-zero);
+      display: block;
+      margin-bottom: 0.45rem;
+      color: var(--green);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+    }
+
+    .trust {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 1.25rem 1.5rem;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 1.4rem 1.3rem;
+    }
+    .trust h2 { margin-bottom: 0.4rem; }
+    .trust p { margin: 0; max-width: 62ch; }
+    .policy-btn {
+      display: inline-block;
+      background: var(--green);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 0.75rem 1.15rem;
+      text-align: center;
+    }
+    .policy-btn:hover { background: var(--green-dark); }
+
+    footer {
+      width: min(1080px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 0.5rem 0 2.5rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 1.25rem;
+      align-items: baseline;
+    }
+    footer a { font-weight: 700; }
+
+    @media (max-width: 840px) {
+      .hero-grid, .band, .band.flip { grid-template-columns: 1fr; }
+      .band.flip .visual { order: 0; }
+      .made { grid-template-columns: 1fr 1fr; }
+      .trust { grid-template-columns: 1fr; }
+      h1 { font-size: clamp(2.7rem, 12vw, 3.6rem); }
+    }
+    @media (max-width: 520px) {
+      .made { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" id="skip" href="#content">Skip to content</a>
+
+  <div class="top">
+    <header class="site-header wrap">
+      <a class="brand" href="./">
+        <img src="icon.png" width="40" height="40" alt="">
+        <span>Sayin</span>
+      </a>
+      <div class="tools">
+        <div class="lang" role="group" id="lang" aria-label="Language">
+          <button type="button" id="btn-en" aria-pressed="true">English</button>
+          <button type="button" id="btn-my" aria-pressed="false" lang="my">မြန်မာ</button>
+        </div>
+        <a class="policy" id="head-policy" href="./privacy.html">Privacy policy</a>
+      </div>
+    </header>
+
+    <div class="wrap" id="content">
+      <div id="hero-en">
+        <div class="hero-grid">
+          <div class="copy">
+            <p class="eyebrow">Innosoft</p>
+            <h1>Sayin</h1>
+            <p class="mm-name" lang="my">စာရင်း</p>
+            <p class="tag">Offline cash book for your shop.</p>
+            <p class="lede">Write sales and expenses on the phone, even when the connection drops. The book stays on that phone.</p>
+            <ul class="points">
+              <li>Today's sales, today's expenses, and net cash</li>
+              <li>Cash, KBZPay, Wave Money, and AYA Pay, kept apart</li>
+              <li>Credit sales counted in sales, and only in cash after they are paid</li>
+            </ul>
+          </div>
+          <figure class="visual">
+            <div class="phone" aria-hidden="true">
+              <div class="screen">
+                <div class="shop-row">
+                  <div>
+                    <strong>Ma Hla Store</strong>
+                    <em>Offline book</em>
+                  </div>
+                  <span class="pill">EN</span>
+                </div>
+                <div class="sales">
+                  <p class="lbl">Today's sales</p>
+                  <p class="amt">186,000 <small>MMK</small></p>
+                </div>
+                <div class="pair">
+                  <div class="metric expense">
+                    <p class="lbl">Today's expenses</p>
+                    <p class="amt">42,500 <small>MMK</small></p>
+                  </div>
+                  <div class="metric cash">
+                    <p class="lbl">Net cash</p>
+                    <p class="amt">112,500 <small>MMK</small></p>
+                  </div>
+                </div>
+                <p class="note">Sales include credit. Net cash does not, until it is paid.</p>
+                <div class="pay">
+                  <h3>Payments today</h3>
+                  <div class="line"><span>Cash</span><b>95,000 MMK</b></div>
+                  <div class="line"><span>KBZPay</span><b>48,000 MMK</b></div>
+                  <div class="line"><span>Wave Money</span><b>12,000 MMK</b></div>
+                  <div class="line"><span>AYA Pay</span><b>0 MMK</b></div>
+                  <div class="line total"><span>Wallets</span><b>60,000 MMK</b></div>
+                </div>
+                <div class="owe">
+                  <div>
+                    <p class="lbl">Outstanding credit</p>
+                    <p class="amt">215,000 MMK</p>
+                  </div>
+                  <span class="chev">›</span>
+                </div>
+                <div class="actions">
+                  <span class="sale">+ Sale</span>
+                  <span class="expense">− Expense</span>
+                </div>
+                <div class="tabs">
+                  <span class="on">Home</span>
+                  <span>Credit</span>
+                  <span>Reports</span>
+                </div>
+              </div>
+            </div>
+            <figcaption>Fictional sample · Ma Hla Store</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div id="hero-my" lang="my" hidden>
+        <div class="hero-grid">
+          <div class="copy">
+            <p class="eyebrow">Innosoft</p>
+            <h1>Sayin</h1>
+            <p class="mm-name">စာရင်း</p>
+            <p class="tag">မြန်မာဆိုင်ငယ်များအတွက် အော့ဖ်လိုင်းငွေစာရင်း</p>
+            <p class="lede">အင်တာနက်မရှိလည်း အရောင်းနှင့် အသုံးစရိတ်ကို ဖုန်းထဲတွင် မှတ်နိုင်သည်။ စာရင်းသည် ထိုဖုန်းပေါ်တွင်သာ ရှိသည်။</p>
+            <ul class="points">
+              <li>ယနေ့အရောင်း၊ ယနေ့အသုံးစရိတ်၊ လက်ကျန်ငွေ</li>
+              <li>ငွေသား၊ KBZPay၊ Wave Money၊ AYA Pay ခွဲပြထားသည်</li>
+              <li>အကြွေးအရောင်းကို အရောင်းထဲတွင် ထည့်သည်။ ပြန်ဆပ်မှသာ ငွေသားထဲသို့ ဝင်သည်</li>
+            </ul>
+          </div>
+          <figure class="visual">
+            <div class="phone" aria-hidden="true">
+              <div class="screen">
+                <div class="shop-row">
+                  <div>
+                    <strong>Ma Hla Store</strong>
+                    <em>အော့ဖ်လိုင်းစာရင်း</em>
+                  </div>
+                  <span class="pill" lang="my">မြန်မာ</span>
+                </div>
+                <div class="sales">
+                  <p class="lbl">ယနေ့အရောင်း</p>
+                  <p class="amt">186,000 <small>ကျပ်</small></p>
+                </div>
+                <div class="pair">
+                  <div class="metric expense">
+                    <p class="lbl">ယနေ့အသုံးစရိတ်</p>
+                    <p class="amt">42,500 <small>ကျပ်</small></p>
+                  </div>
+                  <div class="metric cash">
+                    <p class="lbl">ယနေ့လက်ကျန်ငွေ</p>
+                    <p class="amt">112,500 <small>ကျပ်</small></p>
+                  </div>
+                </div>
+                <p class="note">အရောင်းတွင် အကြွေးပါဝင်သည်။ ငွေသားလက်ကျန်တွင် ပြန်ဆပ်မှသာ ပါသည်။</p>
+                <div class="pay">
+                  <h3>ယနေ့ငွေပေးချေမှု</h3>
+                  <div class="line"><span>ငွေသား</span><b>95,000 ကျပ်</b></div>
+                  <div class="line"><span>KBZPay</span><b>48,000 ကျပ်</b></div>
+                  <div class="line"><span>Wave Money</span><b>12,000 ကျပ်</b></div>
+                  <div class="line"><span>AYA Pay</span><b>0 ကျပ်</b></div>
+                  <div class="line total"><span>ပိုက်ဆံအိတ်</span><b>60,000 ကျပ်</b></div>
+                </div>
+                <div class="owe">
+                  <div>
+                    <p class="lbl">အကြွေးရရန်ရှိငွေ</p>
+                    <p class="amt">215,000 ကျပ်</p>
+                  </div>
+                  <span class="chev">›</span>
+                </div>
+                <div class="actions">
+                  <span class="sale">+ အရောင်း</span>
+                  <span class="expense">− အသုံးစရိတ်</span>
+                </div>
+                <div class="tabs">
+                  <span class="on">ပင်မ</span>
+                  <span>အကြွေးစာရင်း</span>
+                  <span>အစီရင်ခံစာ</span>
+                </div>
+              </div>
+            </div>
+            <figcaption>နမူနာဆိုင် · Ma Hla Store</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div id="page-en">
+      <section class="band">
+        <div class="copy">
+          <h2>Keep the credit book</h2>
+          <ul>
+            <li>Customers with name, phone, and balance</li>
+            <li>Sort by the highest debt or the oldest amount due</li>
+            <li>Search by name or phone</li>
+            <li>Record a full or partial repayment</li>
+            <li>Send a payment reminder you can share</li>
+          </ul>
+        </div>
+        <figure class="visual">
+          <div class="panel" aria-hidden="true">
+            <div class="search">Search name or phone</div>
+            <div class="filters">
+              <span class="on">Highest debt</span>
+              <span>Oldest due</span>
+              <span class="on">With balance</span>
+            </div>
+            <p class="count">4 customers</p>
+            <ul class="people">
+              <li><div><strong>Ko Min</strong><span>09 421 883 221 · Due 18/12/2026</span></div><b>85,000 MMK</b></li>
+              <li><div><strong>Ma Su</strong><span>09 778 220 156 · Due 20/12/2026</span></div><b>55,000 MMK</b></li>
+              <li><div><strong>Daw Aye</strong><span>09 250 114 903 · Since 02/12/2026</span></div><b>40,000 MMK</b></li>
+              <li><div><strong>U Hla</strong><span>09 512 667 014 · Since 28/11/2026</span></div><b>35,000 MMK</b></li>
+            </ul>
+          </div>
+          <figcaption>Fictional sample</figcaption>
+        </figure>
+      </section>
+
+      <section class="band flip">
+        <div class="copy">
+          <h2>Close the period</h2>
+          <ul>
+            <li>Daily, weekly, and monthly profit and loss</li>
+            <li>A chart of sales against expenses</li>
+            <li>Export the ledger as CSV</li>
+            <li>Share a short summary</li>
+          </ul>
+        </div>
+        <figure class="visual">
+          <div class="panel" aria-hidden="true">
+            <div class="periods">
+              <span>Daily</span>
+              <span class="on">Weekly</span>
+              <span>Monthly</span>
+            </div>
+            <p class="range">Profit and loss · 19/10/2026 – 13/12/2026</p>
+            <div class="totals">
+              <div><p>Sales</p><b class="up">1,740,000</b></div>
+              <div><p>Expenses</p><b class="down">680,000</b></div>
+              <div><p>Profit</p><b class="up">1,060,000</b></div>
+            </div>
+            <div class="chart">
+              <div class="col"><span class="s" style="height:62%"></span><span class="e" style="height:22%"></span></div>
+              <div class="col"><span class="s" style="height:78%"></span><span class="e" style="height:30%"></span></div>
+              <div class="col"><span class="s" style="height:56%"></span><span class="e" style="height:18%"></span></div>
+              <div class="col"><span class="s" style="height:86%"></span><span class="e" style="height:38%"></span></div>
+              <div class="col"><span class="s" style="height:74%"></span><span class="e" style="height:26%"></span></div>
+              <div class="col"><span class="s" style="height:68%"></span><span class="e" style="height:24%"></span></div>
+              <div class="col"><span class="s" style="height:92%"></span><span class="e" style="height:36%"></span></div>
+              <div class="col"><span class="s" style="height:100%"></span><span class="e" style="height:30%"></span></div>
+            </div>
+            <div class="legend"><span><i></i>Sales</span><span><i class="exp"></i>Expenses</span></div>
+          </div>
+          <figcaption>Fictional sample</figcaption>
+        </figure>
+      </section>
+
+      <section class="block">
+        <h2>Made for the counter</h2>
+        <p class="intro">Sayin is for tea shops, stalls, and small stores that still keep the book by hand.</p>
+        <ul class="made">
+          <li>English and Myanmar</li>
+          <li>Your shop name on reminders</li>
+          <li>Large Sale and Expense buttons</li>
+          <li>Works fully offline</li>
+        </ul>
+      </section>
+
+      <section class="block trust">
+        <div>
+          <h2>The book stays on the phone</h2>
+          <p>Sayin is an offline cash book for a shop. The book stays on the phone. Sayin has no account, and it does not upload sales, expenses, customers, or credit to Innosoft.</p>
+        </div>
+        <a class="policy-btn" href="./privacy.html">Privacy policy</a>
+      </section>
+    </div>
+
+    <div id="page-my" lang="my" hidden>
+      <section class="band">
+        <div class="copy">
+          <h2>အကြွေးစာရင်း</h2>
+          <ul>
+            <li>ဖောက်သည်အမည်၊ ဖုန်း၊ လက်ကျန်</li>
+            <li>အကြွေးအများဆုံး သို့မဟုတ် သက်တမ်းအရင့်ဆုံးဖြင့် စီနိုင်သည်</li>
+            <li>အမည် သို့မဟုတ် ဖုန်းဖြင့် ရှာနိုင်သည်</li>
+            <li>အပြည့် သို့မဟုတ် တစ်စိတ်တစ်ပိုင်း ပြန်ဆပ်ငွေ မှတ်နိုင်သည်</li>
+            <li>ကြွေးကျန်သတိပေးစာ မျှဝေနိုင်သည်</li>
+          </ul>
+        </div>
+        <figure class="visual">
+          <div class="panel" aria-hidden="true">
+            <div class="search">အမည် သို့မဟုတ် ဖုန်းဖြင့်ရှာပါ</div>
+            <div class="filters">
+              <span class="on">အကြွေးအများဆုံး</span>
+              <span>အကြာဆုံးအကြွေး</span>
+              <span class="on">အကြွေးရှိသူ</span>
+            </div>
+            <p class="count">ဖောက်သည် 4 ဦး</p>
+            <ul class="people">
+              <li><div><strong>Ko Min</strong><span>09 421 883 221 · ပေးရန် 18/12/2026</span></div><b>85,000 ကျပ်</b></li>
+              <li><div><strong>Ma Su</strong><span>09 778 220 156 · ပေးရန် 20/12/2026</span></div><b>55,000 ကျပ်</b></li>
+              <li><div><strong>Daw Aye</strong><span>09 250 114 903 · 02/12/2026 ကတည်းက</span></div><b>40,000 ကျပ်</b></li>
+              <li><div><strong>U Hla</strong><span>09 512 667 014 · 28/11/2026 ကတည်းက</span></div><b>35,000 ကျပ်</b></li>
+            </ul>
+          </div>
+          <figcaption>နမူနာ</figcaption>
+        </figure>
+      </section>
+
+      <section class="band flip">
+        <div class="copy">
+          <h2>ကာလပိတ်စာရင်း</h2>
+          <ul>
+            <li>နေ့စဉ်၊ အပတ်စဉ်၊ လစဉ် အမြတ်အရှုံး</li>
+            <li>အရောင်းနှင့် အသုံးစရိတ် ဇယား</li>
+            <li>စာရင်းကို CSV ထုတ်နိုင်သည်</li>
+            <li>အကျဉ်းချုပ် မျှဝေနိုင်သည်</li>
+          </ul>
+        </div>
+        <figure class="visual">
+          <div class="panel" aria-hidden="true">
+            <div class="periods">
+              <span>နေ့စဉ်</span>
+              <span class="on">အပတ်စဉ်</span>
+              <span>လစဉ်</span>
+            </div>
+            <p class="range">အမြတ်နှင့်အရှုံး · 19/10/2026 – 13/12/2026</p>
+            <div class="totals">
+              <div><p>အရောင်း</p><b class="up">1,740,000</b></div>
+              <div><p>အသုံးစရိတ်</p><b class="down">680,000</b></div>
+              <div><p>အမြတ်</p><b class="up">1,060,000</b></div>
+            </div>
+            <div class="chart">
+              <div class="col"><span class="s" style="height:62%"></span><span class="e" style="height:22%"></span></div>
+              <div class="col"><span class="s" style="height:78%"></span><span class="e" style="height:30%"></span></div>
+              <div class="col"><span class="s" style="height:56%"></span><span class="e" style="height:18%"></span></div>
+              <div class="col"><span class="s" style="height:86%"></span><span class="e" style="height:38%"></span></div>
+              <div class="col"><span class="s" style="height:74%"></span><span class="e" style="height:26%"></span></div>
+              <div class="col"><span class="s" style="height:68%"></span><span class="e" style="height:24%"></span></div>
+              <div class="col"><span class="s" style="height:92%"></span><span class="e" style="height:36%"></span></div>
+              <div class="col"><span class="s" style="height:100%"></span><span class="e" style="height:30%"></span></div>
+            </div>
+            <div class="legend"><span><i></i>အရောင်း</span><span><i class="exp"></i>အသုံးစရိတ်</span></div>
+          </div>
+          <figcaption>နမူနာ</figcaption>
+        </figure>
+      </section>
+
+      <section class="block">
+        <h2>ကောင်တာအတွက်</h2>
+        <p class="intro">လက်ရေးစာရင်းသုံးနေသော လက်ဖက်ရည်ဆိုင်၊ တဲဆိုင်၊ ဆိုင်ငယ်များအတွက် ဖြစ်သည်။</p>
+        <ul class="made">
+          <li>အင်္ဂလိပ်နှင့် မြန်မာ</li>
+          <li>ဆိုင်အမည်ကို သတိပေးစာတွင် ထည့်သည်</li>
+          <li>အရောင်းနှင့် အသုံး ခလုတ်ကြီးများ</li>
+          <li>အော့ဖ်လိုင်း အပြည့်အဝ အလုပ်လုပ်သည်</li>
+        </ul>
+      </section>
+
+      <section class="block trust">
+        <div>
+          <h2>စာရင်းသည် ဖုန်းထဲတွင်သာ ရှိသည်</h2>
+          <p>Sayin (စာရင်း) သည် ဆိုင်အတွက် အော့ဖ်လိုင်းငွေစာရင်းဖြစ်သည်။ စာရင်းသည် ဖုန်းထဲတွင်သာ ရှိသည်။ Sayin တွင် အကောင့်မရှိပါ။ အရောင်း၊ အသုံးစရိတ်၊ ဖောက်သည်၊ အကြွေးကို Innosoft ထံ မပို့ပါ။</p>
+        </div>
+        <a class="policy-btn" href="./privacy.html#my">ကိုယ်ရေးအချက်အလက် မူဝါဒ</a>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <a id="foot-policy" href="./privacy.html" rel="privacy-policy">Privacy policy</a>
+    <a href="mailto:innosoft.tech@gmail.com">innosoft.tech@gmail.com</a>
+    <span>© Innosoft. Sayin.</span>
+  </footer>
+
+  <noscript>
+    <style>
+      #hero-my[hidden], #page-my[hidden] { display: block !important; }
+    </style>
+  </noscript>
+  <script>
+    (function () {
+      var heroEn = document.getElementById("hero-en");
+      var heroMy = document.getElementById("hero-my");
+      var pageEn = document.getElementById("page-en");
+      var pageMy = document.getElementById("page-my");
+      var btnEn = document.getElementById("btn-en");
+      var btnMy = document.getElementById("btn-my");
+      var head = document.getElementById("head-policy");
+      var foot = document.getElementById("foot-policy");
+      var skip = document.getElementById("skip");
+      var lang = document.getElementById("lang");
+
+      function show(language) {
+        var myanmar = language === "my";
+        heroEn.hidden = myanmar;
+        heroMy.hidden = !myanmar;
+        pageEn.hidden = myanmar;
+        pageMy.hidden = !myanmar;
+        btnEn.setAttribute("aria-pressed", myanmar ? "false" : "true");
+        btnMy.setAttribute("aria-pressed", myanmar ? "true" : "false");
+        document.documentElement.lang = myanmar ? "my" : "en";
+        document.title = myanmar
+          ? "Sayin — အော့ဖ်လိုင်းငွေစာရင်း"
+          : "Sayin — offline cash book for your shop";
+        var label = myanmar ? "ကိုယ်ရေးအချက်အလက် မူဝါဒ" : "Privacy policy";
+        var href = myanmar ? "./privacy.html#my" : "./privacy.html";
+        head.textContent = label;
+        foot.textContent = label;
+        head.href = href;
+        foot.href = href;
+        head.lang = myanmar ? "my" : "en";
+        foot.lang = myanmar ? "my" : "en";
+        skip.textContent = myanmar ? "စာသားသို့ ကျော်ရန်" : "Skip to content";
+        lang.setAttribute("aria-label", myanmar ? "ဘာသာစကား" : "Language");
+      }
+
+      btnEn.addEventListener("click", function () {
+        show("en");
+        history.replaceState(null, "", "#en");
+      });
+      btnMy.addEventListener("click", function () {
+        show("my");
+        history.replaceState(null, "", "#my");
+      });
+
+      if (location.hash === "#my") show("my");
+    })();
+  </script>
+</body>
+</html>
