@@ -187,6 +187,24 @@
       color: rgba(255, 255, 255, 0.92);
     }
 
+    .download {
+      display: inline-block;
+      margin-top: 1.35rem;
+      background: #fff;
+      color: var(--green-dark);
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 0.78rem 1.25rem;
+    }
+    .download:hover { background: var(--gold); }
+    .install-note {
+      margin: 0.6rem 0 0;
+      max-width: 36ch;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.95rem;
+    }
+
     .points, .copy ul {
       margin: 1rem 0 0;
       padding: 0;
@@ -209,7 +227,8 @@
     .top .points li::before { background: var(--gold); }
 
     #hero-my .tag { max-width: 28rem; line-height: 1.75; }
-    #hero-my .lede, #hero-my .points, #page-my { line-height: 1.75; }
+    #hero-my .lede, #hero-my .points, #hero-my .install-note, #page-my { line-height: 1.75; }
+    #hero-my .install-note { max-width: 28rem; }
     #page-my h2 { line-height: 1.7; letter-spacing: 0; }
 
     .visual { margin: 0; }
@@ -558,6 +577,8 @@
               <li>Cash, KBZPay, Wave Money, and AYA Pay, kept apart</li>
               <li>Credit sales counted in sales, and only in cash after they are paid</li>
             </ul>
+            <a class="download" href="./sayin.apk" download="Sayin.apk">Download APK</a>
+            <p class="install-note">Android 1.0.0, for manual install. Open the file and allow this install.</p>
           </div>
           <figure class="visual">
             <div class="phone" aria-hidden="true">
@@ -628,6 +649,8 @@
               <li>ငွေသား၊ KBZPay၊ Wave Money၊ AYA Pay ခွဲပြထားသည်</li>
               <li>အကြွေးအရောင်းကို အရောင်းထဲတွင် ထည့်သည်။ ပြန်ဆပ်မှသာ ငွေသားထဲသို့ ဝင်သည်</li>
             </ul>
+            <a class="download" href="./sayin.apk" download="Sayin.apk">APK ဒေါင်းလုဒ်</a>
+            <p class="install-note">Android 1.0.0၊ ကိုယ်တိုင်ထည့်သွင်းရန်။ ဖိုင်ကိုဖွင့်ပြီး ဤထည့်သွင်းခြင်းကို ခွင့်ပြုပါ။</p>
           </div>
           <figure class="visual">
             <div class="phone" aria-hidden="true">
@@ -872,6 +895,7 @@
   </main>
 
   <footer>
+    <a id="foot-apk" href="./sayin.apk" download="Sayin.apk">Download APK</a>
     <a id="foot-policy" href="./privacy.html" rel="privacy-policy">Privacy policy</a>
     <a href="mailto:innosoft.tech@gmail.com">innosoft.tech@gmail.com</a>
     <span>© Innosoft. Sayin.</span>
@@ -892,6 +916,7 @@
       var btnMy = document.getElementById("btn-my");
       var head = document.getElementById("head-policy");
       var foot = document.getElementById("foot-policy");
+      var apk = document.getElementById("foot-apk");
       var skip = document.getElementById("skip");
       var lang = document.getElementById("lang");
 
@@ -915,6 +940,8 @@
         foot.href = href;
         head.lang = myanmar ? "my" : "en";
         foot.lang = myanmar ? "my" : "en";
+        apk.textContent = myanmar ? "APK ဒေါင်းလုဒ်" : "Download APK";
+        apk.lang = myanmar ? "my" : "en";
         skip.textContent = myanmar ? "စာသားသို့ ကျော်ရန်" : "Skip to content";
         lang.setAttribute("aria-label", myanmar ? "ဘာသာစကား" : "Language");
       }
